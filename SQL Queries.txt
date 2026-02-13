@@ -1,0 +1,94 @@
+create database small_store ;
+use small_store ;
+
+create table products(
+    productID int primary key auto_increment ,
+    productName varchar(100) ,
+    price decimal ,
+    stockQuantity int ,
+    supplierID int ,
+    constraint FK_suppliers_products foreign key (supplierID) references suppliers(supplierID)
+);
+
+create table suppliers(
+    supplierID int primary key auto_increment ,
+    supplierName varchar(100) ,
+    contactNumber
+);
+
+create table sales(
+    saleID int primary key auto_increment ,
+    productID int ,
+    quantatySold int ,
+    saleDate date ,
+    constraint Fk_products_sales foreign key (productID) references products(productID)
+);
+
+
+alter table products
+add category varchar(50) ;
+
+alter table products
+drop category ;
+
+alter table suppliers
+modify contactNumber varchar(100) ;
+
+alter table products
+modify productName varchar(100) not null  ;
+
+insert into suppliers(supplierName, contactNumber)
+values ( 'FreshFoods ', 01001234567) ;
+
+insert into products(supplierID , productName , price ,stockQuantity)
+values ( 1 ,'Milk' , 15.00 , 50) ,
+       ( 1 ,'Bread' , 10.00 , 30) ,
+       ( 1 ,'Eggs' , 20.00 , 40 ) ;
+
+insert into sales(productID, quantatySold, saleDate)
+values (1 , 2 ,'2025-05-20');
+
+update products
+set price = 25.00
+where productName = 'Bread' ;
+
+delete from products
+where productName = 'Eggs' ;
+
+select sales.quantatySold from  sales
+right join products
+on sales.productID = products.productID ;
+
+select max(products.stockQuantity) from products ;
+
+select *from suppliers
+where supplierName like 'f%' ;
+
+select *from products
+inner join sales
+on sales.productID != products.productID;
+
+select productName , saleDate from sales
+inner join products
+on sales.productID =products.productID;
+
+create user store_manger ;
+
+grant insert , update , select
+on small_store.*
+to store_manger ;
+
+revoke update
+on small_store.*
+from store_manger ;
+
+grant delete
+on small_store.sales
+to store_manger ;
+
+
+ 
+
+
+
+
